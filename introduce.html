@@ -107,14 +107,14 @@
                         </FadeIn>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {[
-                                { title: "Creativity", desc: "틀에 얽매이지 않고 새로운 관점에서 문제를 해결합니다." },
-                                { title: "Autonomy", desc: "스스로 길을 개척하고 주도적으로 학습하며 성장합니다." },
-                                { title: "Cooperation", desc: "함께할 때 더 멀리 갈 수 있다는 믿음으로 협력합니다." }
+                                { title: "Creativity", desc: "틀에 얽매이지 않고 새로운 관점에서 문제를 해결합니다.", icon: "💡" },
+                                { title: "Autonomy", desc: "스스로 길을 개척하고 주도적으로 학습하며 성장합니다.", icon: "🧭" },
+                                { title: "Cooperation", desc: "함께할 때 더 멀리 갈 수 있다는 믿음으로 협력합니다.", icon: "🤝" }
                             ].map((val, idx) => (
                                 <FadeIn delay={idx * 0.2} key={val.title}>
                                     <GlassCard className="p-8 h-full flex flex-col justify-center items-center text-center">
-                                        <div className="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center mb-6">
-                                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500"></div>
+                                        <div className="text-6xl mb-6 flex items-center justify-center transform transition hover:scale-110 duration-300">
+                                            {val.icon}
                                         </div>
                                         <h4 className="text-2xl font-bold text-slate-800 mb-4">{val.title}</h4>
                                         <p className="text-slate-600">{val.desc}</p>
@@ -154,7 +154,7 @@
                         <FadeIn>
                             <h3 className="text-3xl font-bold text-slate-900 mb-10">Interests & Explorations</h3>
                         </FadeIn>
-                        <div className="flex flex-wrap gap-4">
+                        <div className="flex flex-wrap justify-center gap-4">
                             {['🏃‍♂️ Running', '✈️ Travel', '📚 Education', '📖 Reading', '💻 Technology'].map((interest, idx) => (
                                 <FadeIn delay={idx * 0.1} key={interest}>
                                     <div className="bg-white/70 backdrop-blur-md border border-white/50 px-6 py-3 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-lg font-medium text-slate-700 cursor-pointer">
