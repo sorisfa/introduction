@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jang Won-il Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <style>
+        body { background-color: #f8fafc; } /* slate-50 fallback */
+    </style>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel (For compiling JSX in browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-sky-100 min-h-screen text-slate-600 antialiased selection:bg-sky-200">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion } = window.Motion;
+
+        // Reusable FadeIn Component using Framer Motion
+        const FadeIn = ({ children, delay = 0 }) => (
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8, delay, ease: "easeOut" }}
+            >
+                {children}
+            </motion.div>
+        );
+
+        // Reusable Glassmorphism Card Component
+        const GlassCard = ({ children, className = "" }) => (
+            <div className={`bg-white/70 backdrop-blur-lg border border-white/50 shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 rounded-3xl ${className}`}>
+                {children}
+            </div>
+        );
+
+        function App() {
+            return (
+                <div className="max-w-6xl mx-auto px-6 md:px-10 py-12 md:py-24 space-y-24 md:space-y-32">
+                    
+                    {/* Hero Section */}
+                    <section className="min-h-[80vh] flex flex-col justify-center items-center text-center space-y-8">
+                        <FadeIn>
+                            <motion.div 
+                                initial={{ scale: 0.9, opacity: 0 }} 
+                                animate={{ scale: 1, opacity: 1 }} 
+                                transition={{ duration: 1 }}
+                            >
+                                <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-indigo-700 tracking-tight pb-4">
+                                    저는 장원일입니다.
+                                </h1>
+                                <h2 className="text-2xl md:text-4xl font-semibold text-slate-800 mt-2">반갑습니다.</h2>
+                            </motion.div>
+                        </FadeIn>
+                        <FadeIn delay={0.3}>
+                            <p className="text-lg md:text-2xl text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
+                                "평생을 배우는 여행자이자, 달리는 탐험가.<br/>
+                                창의성, 자율성, 협력을 통해 사람들의 성장을 돕고 싶습니다."
+                            </p>
+                        </FadeIn>
+                    </section>
+
+                    {/* About Section */}
+                    <section>
+                        <FadeIn>
+                            <GlassCard className="p-8 md:p-12">
+                                <h3 className="text-3xl font-bold text-slate-900 mb-6">About Me</h3>
+                                <p className="text-lg leading-relaxed text-slate-700">
+                                    저는 끊임없는 호기심을 바탕으로 새로운 환경과 기술을 탐구하는 것을 즐깁니다. 
+                                    낯선 길을 걷고 달리며 세상을 배우고, 그 과정에서 얻은 영감과 통찰을 
+                                    주변과 나누는 '사려 깊은 교육자'이자 '여행자'가 되고자 합니다. 
+                                    단순한 성취를 넘어, 매 순간 의미 있는 경험을 축적하는 여정에 여러분을 초대합니다.
+                                </p>
+                            </GlassCard>
+                        </FadeIn>
+                    </section>
+
+                    {/* Values Section */}
+                    <section>
+                        <FadeIn>
+                            <h3 className="text-3xl font-bold text-slate-900 mb-10 text-center">My Core Values</h3>
+                        </FadeIn>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {[
+                                { title: "Creativity", desc: "틀에 얽매이지 않고 새로운 관점에서 문제를 해결합니다." },
+                                { title: "Autonomy", desc: "스스로 길을 개척하고 주도적으로 학습하며 성장합니다." },
+                                { title: "Cooperation", desc: "함께할 때 더 멀리 갈 수 있다는 믿음으로 협력합니다." }
+                            ].map((val, idx) => (
+                                <FadeIn delay={idx * 0.2} key={val.title}>
+                                    <GlassCard className="p-8 h-full flex flex-col justify-center items-center text-center">
+                                        <div className="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center mb-6">
+                                            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500"></div>
+                                        </div>
+                                        <h4 className="text-2xl font-bold text-slate-800 mb-4">{val.title}</h4>
+                                        <p className="text-slate-600">{val.desc}</p>
+                                    </GlassCard>
+                                </FadeIn>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Journey Section */}
+                    <section>
+                        <FadeIn>
+                            <h3 className="text-3xl font-bold text-slate-900 mb-10">The Journey</h3>
+                        </FadeIn>
+                        <div className="space-y-8 pl-4 md:pl-8 border-l-2 border-white/50">
+                            {[
+                                { year: "Present", title: "Lifelong Learner & Explorer", desc: "새로운 기술과 지식을 탐구하며 끝없는 성장의 여정을 걷고 있습니다." },
+                                { year: "Recent", title: "Embracing the World", desc: "다양한 문화와 사람들을 만나며 통찰력과 넓은 시야를 얻었습니다." },
+                                { year: "Past", title: "The Starting Line", desc: "호기심을 바탕으로 첫 걸음을 내딛고 도전을 시작했습니다." }
+                            ].map((item, idx) => (
+                                <FadeIn delay={idx * 0.2} key={item.title}>
+                                    <div className="relative">
+                                        <div className="absolute -left-[23px] md:-left-[39px] top-2 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-white/70"></div>
+                                        <GlassCard className="p-6 md:p-8 ml-6">
+                                            <span className="text-sm font-bold text-sky-600 tracking-wider uppercase mb-2 block">{item.year}</span>
+                                            <h4 className="text-xl font-bold text-slate-800 mb-2">{item.title}</h4>
+                                            <p className="text-slate-600">{item.desc}</p>
+                                        </GlassCard>
+                                    </div>
+                                </FadeIn>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Interests / Gallery Section */}
+                    <section>
+                        <FadeIn>
+                            <h3 className="text-3xl font-bold text-slate-900 mb-10">Interests & Explorations</h3>
+                        </FadeIn>
+                        <div className="flex flex-wrap gap-4">
+                            {['🏃‍♂️ Running', '✈️ Travel', '📚 Education', '📖 Reading', '💻 Technology'].map((interest, idx) => (
+                                <FadeIn delay={idx * 0.1} key={interest}>
+                                    <div className="bg-white/70 backdrop-blur-md border border-white/50 px-6 py-3 rounded-full shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 text-lg font-medium text-slate-700 cursor-pointer">
+                                        {interest}
+                                    </div>
+                                </FadeIn>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section className="pb-12">
+                        <FadeIn>
+                            <GlassCard className="p-10 text-center">
+                                <h3 className="text-3xl font-bold text-slate-900 mb-6">Let's Connect</h3>
+                                <p className="text-slate-600 mb-8 max-w-md mx-auto">
+                                    새로운 여정과 성장의 기회를 항상 환영합니다. 함께 이야기 나누고 싶으시다면 언제든 연락주세요.
+                                </p>
+                                <a href="mailto:hello@example.com" className="inline-block px-8 py-4 bg-gradient-to-r from-sky-600 to-indigo-600 text-white font-bold rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                                    Send a Message
+                                </a>
+                            </GlassCard>
+                        </FadeIn>
+                    </section>
+
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
